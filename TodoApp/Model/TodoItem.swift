@@ -8,10 +8,10 @@
 import Foundation
 
 struct TodoItem: Identifiable {
-    var id: UUID
+    let id: UUID
     var title: String
     var isCompleted: Bool
-    var createdAt: Date
+    let createdAt: Date
     
     init(title: String) {
         self.id = UUID()
