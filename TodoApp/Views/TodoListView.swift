@@ -10,6 +10,7 @@ import SwiftUI
 struct TodoListView: View {
     
     @State private var viewModel = TodoViewModel()
+    @State private var showingAddSheet = false
     
     var body: some View {
         NavigationStack {
@@ -27,6 +28,20 @@ struct TodoListView: View {
                 }
             }
             .navigationTitle(Text("할 일"))
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        showingAddSheet = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                    .sheet(isPresented: $showingAddSheet) {
+                        TodoEditView { title in
+                            viewModel.addTodo(title: title)
+                        }
+                    }
+                }
+            }
         }
     }
 }
