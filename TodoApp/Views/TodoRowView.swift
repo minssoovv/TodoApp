@@ -8,12 +8,18 @@
 import SwiftUI
 
 struct TodoRowView: View {
+    
     let todo: TodoItem
+    var onToggle: () -> Void = {}
     
     var body: some View {
         HStack {
-            Image(systemName: todo.isCompleted ? "checkmark.circle.fill" : "circle")
-                .foregroundStyle(todo.isCompleted ? .green: .secondary)
+            Button(action: onToggle) {
+                Image(systemName: todo.isCompleted ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(todo.isCompleted ? .green: .secondary)
+            }
+            .buttonStyle(.plain)
+            
             Text(todo.title)
                 .strikethrough(todo.isCompleted)
                 .foregroundStyle(todo.isCompleted ? .secondary: .primary)

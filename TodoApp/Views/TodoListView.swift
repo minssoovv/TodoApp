@@ -22,24 +22,31 @@ struct TodoListView: View {
                         description: Text("첫 할 일을 추가해보세요.")
                     )
                 } else {
-                    List(viewModel.todos) { todo in
-                        TodoRowView(todo: todo)
+                    List {
+                        ForEach(viewModel.todos) { todo in
+                            TodoRowView(todo: todo) {
+                                viewModel.toggleCompleted(todo)
+                            }
+                        }
+                        .onDelete { offsets in
+                            viewModel.deleteTodo(at: offsets)
+                        }
                     }
                 }
             }
             .navigationTitle(Text("할 일"))
             .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showingAddSheet = true
                     } label: {
                         Image(systemName: "plus")
                     }
-                    .sheet(isPresented: $showingAddSheet) {
-                        TodoEditView { title in
-                            viewModel.addTodo(title: title)
-                        }
-                    }
+                }
+            }
+            .sheet(isPresented: $showingAddSheet) {
+                TodoEditView { title in
+                    viewModel.addTodo(title: title)
                 }
             }
         }

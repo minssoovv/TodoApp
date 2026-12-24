@@ -14,7 +14,7 @@ class TodoViewModel {
     var todos: [TodoItem] = []
     
     func addTodo(title: String) {
-        let trimmed = title.trimmingCharacters(in: .whitespaces)
+        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
         todos.append(TodoItem(title: trimmed))
     }
