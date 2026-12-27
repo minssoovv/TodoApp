@@ -8,9 +8,20 @@ import SwiftUI
 
 struct TodoEditView: View {
     
+    let navigationTitle: String
     var onSave: (String) -> Void
-    @State private var title = ""
+    @State private var title: String
     @Environment(\.dismiss) private var dismiss
+    
+    init(
+        navigationTitle: String = "새 할 일",
+        initialTitle: String = "",
+        onSave: @escaping (String) -> Void
+    ) {
+        self.navigationTitle = navigationTitle
+        self.onSave = onSave
+        _title = State(initialValue: initialTitle)
+    }
     
     var body: some View {
         NavigationStack {
@@ -40,5 +51,11 @@ struct TodoEditView: View {
 #Preview {
     TodoEditView { title in
         print("저장됨", title)
+    }
+}
+
+#Preview("수정") {
+    TodoEditView(navigationTitle: "할 일 수정", initialTitle: "우유 사기") { title in
+        print("수정됨", title)
     }
 }

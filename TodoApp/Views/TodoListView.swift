@@ -11,6 +11,7 @@ struct TodoListView: View {
     
     @State private var viewModel = TodoViewModel()
     @State private var showingAddSheet = false
+    @State private var editingTodo: TodoItem?
     
     var body: some View {
         NavigationStack {
@@ -26,6 +27,10 @@ struct TodoListView: View {
                         ForEach(viewModel.todos) { todo in
                             TodoRowView(todo: todo) {
                                 viewModel.toggleCompleted(todo)
+                            }
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                editingTodo = todo
                             }
                         }
                         .onDelete { offsets in
@@ -47,6 +52,11 @@ struct TodoListView: View {
             .sheet(isPresented: $showingAddSheet) {
                 TodoEditView { title in
                     viewModel.addTodo(title: title)
+                }
+            }
+            .sheet(item: $editingTodo) { todo in
+                TodoEditView(navigationTitle: "할 일 수정", initialTitle: todo.title) { title in
+                    viewModel.updateTodo(todo, title: title)
                 }
             }
         }

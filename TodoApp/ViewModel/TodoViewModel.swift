@@ -27,4 +27,11 @@ class TodoViewModel {
     func deleteTodo(at offsets: IndexSet) {
         todos.remove(atOffsets: offsets)
     }
+    
+    func updateTodo(_ todo: TodoItem, title: String) {
+        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        guard let index = todos.firstIndex(where: { $0.id == todo.id }) else { return }
+        todos[index].title = trimmed
+    }
 }
