@@ -28,7 +28,7 @@ struct TodoEditView: View {
             Form {
                 TextField("할 일을 입력하세요.", text: $title)
             }
-            .navigationTitle(Text("새 할 일"))
+            .navigationTitle(Text(navigationTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
