@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct TodoAppApp: App {
@@ -13,5 +14,6 @@ struct TodoAppApp: App {
         WindowGroup {
             TodoListView()
         }
+        .modelContainer(for: TodoItem.self)
     }
 }
