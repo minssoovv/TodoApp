@@ -10,10 +10,20 @@ import SwiftData
 
 @main
 struct TodoAppApp: App {
+    let container: ModelContainer
+    
+    init() {
+        do {
+            container = try ModelContainer(for: TodoItem.self)
+        } catch {
+            fatalError("ModelContainer 생성 실패: \(error)")
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
-            TodoListView()
+            TodoListView(modelContext: container.mainContext)
         }
-        .modelContainer(for: TodoItem.self)
+        .modelContainer(container)
     }
 }

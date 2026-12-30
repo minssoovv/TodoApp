@@ -6,12 +6,17 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct TodoListView: View {
     
-    @State private var viewModel = TodoViewModel()
+    @State private var viewModel: TodoViewModel
     @State private var showingAddSheet = false
     @State private var editingTodo: TodoItem?
+    
+    init(modelContext: ModelContext) {
+        _viewModel = State(initialValue: TodoViewModel(modelContext: modelContext))
+    }
     
     var body: some View {
         NavigationStack {
@@ -64,5 +69,9 @@ struct TodoListView: View {
 }
 
 #Preview {
-    TodoListView()
+    let container = try! ModelContainer(
+        for: TodoItem.self,
+        configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+    )
+    TodoListView(modelContext: container.mainContext)
 }

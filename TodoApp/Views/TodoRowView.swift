@@ -32,7 +32,7 @@ struct TodoRowView: View {
 }
 
 #Preview("완료된 항목") {
-    var item = TodoItem(title: "운동 하기")
+    let item = TodoItem(title: "운동 하기")
     item.isCompleted = true
     return TodoRowView(todo: item)
 }

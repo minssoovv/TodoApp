@@ -7,31 +7,51 @@
 
 import Foundation
 import Observation
-import SwiftUI
+import SwiftData
 
 @Observable
 class TodoViewModel {
     var todos: [TodoItem] = []
+    private let modelContext: ModelContext
+    
+    init(modelContext: ModelContext) {
+        self.modelContext = modelContext
+        fetchTodos()
+    }
+    
+    func fetchTodos() {
+        let descriptor = FetchDescriptor<TodoItem>(sortBy: [SortDescriptor(\.createdAt)])
+        todos = (try? modelContext.fetch(descriptor)) ?? []
+    }
     
     func addTodo(title: String) {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        todos.append(TodoItem(title: trimmed))
+        modelContext.insert(TodoItem(title: trimmed))
+        saveAndRefresh()
     }
     
     func toggleCompleted(_ todo: TodoItem) {
-        guard let index = todos.firstIndex(where: { $0.id == todo.id }) else { return }
-        todos[index].isCompleted.toggle()
+        todo.isCompleted.toggle()
+        saveAndRefresh()
     }
     
     func deleteTodo(at offsets: IndexSet) {
-        todos.remove(atOffsets: offsets)
+        for index in offsets {
+            modelContext.delete(todos[index])
+        }
+        saveAndRefresh()
     }
     
     func updateTodo(_ todo: TodoItem, title: String) {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        guard let index = todos.firstIndex(where: { $0.id == todo.id }) else { return }
-        todos[index].title = trimmed
+        todo.title = trimmed
+        saveAndRefresh()
+    }
+    
+    private func saveAndRefresh() {
+        try? modelContext.save()
+        fetchTodos()
     }
 }
