@@ -25,6 +25,7 @@ MVVM 구조와 최신 `@Observable`을 사용했습니다.
 - `@Observable`, `@State`, `NavigationStack`
 - 최소 지원 버전: iOS 17.6
 - SwiftData (로컬 영구 저장)
+- Swift Testing (단위 테스트)
 
 ## 폴더 구조
 
@@ -42,4 +43,4 @@ MVVM 구조와 최신 `@Observable`을 사용했습니다.
 ## 앞으로 할 일
 
 - [O] SwiftData로 영구 저장
-- [ ] 단위 테스트 추가
+- [O] 단위 테스트 추가
